@@ -1,0 +1,11 @@
+# Build artifacts
+solver/build/
+bench/bench_full_book
+
+# Python
+__pycache__/
+*.pyc
+
+# Local runtime data (registry state)
+data/*.json
+data/*.tmp

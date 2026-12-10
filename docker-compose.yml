@@ -1,0 +1,31 @@
+services:
+  interlock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: oxygen-interlock:latest
+    ports:
+      - "8080:8080"
+    # Hard resource envelope from the specification: single CPU core and a
+    # 32 MiB working-memory ceiling. Both spellings are given so the limits
+    # apply under plain `docker compose` and swarm-style deploy configs.
+    cpus: 1.0
+    mem_limit: 32m
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 32M
+    healthcheck:
+      # slim image has no curl; use the standard library instead.
+      test:
+        - CMD
+        - python3
+        - -I
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3).status==200 else 1)"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped

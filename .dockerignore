@@ -1,0 +1,10 @@
+.git
+**/__pycache__
+**/*.pyc
+solver/build
+data/*.json
+data/*.tmp
+tests
+bench
+*.md
+.gitignore
